@@ -78,6 +78,9 @@
             "keyword": "Given ",
             "line": 7,
             "name": "1 sec",
+            "match": {
+              "location": "tests/json.rs:14"
+            },
             "result": {
               "status": "passed",
               "duration": 293000
@@ -97,6 +100,9 @@
             "keyword": "When ",
             "line": 8,
             "name": "1 sec",
+            "match": {
+              "location": "tests/json.rs:15"
+            },
             "result": {
               "status": "passed",
               "duration": 601000
@@ -141,6 +147,9 @@
             "keyword": "Given ",
             "line": 3,
             "name": "1 sec",
+            "match": {
+              "location": "tests/json.rs:14"
+            },
             "result": {
               "status": "passed",
               "duration": 757000
@@ -197,6 +206,9 @@
             "keyword": "Given ",
             "line": 22,
             "name": "2 secs",
+            "match": {
+              "location": "tests/json.rs:14"
+            },
             "result": {
               "status": "passed",
               "duration": 1405000
@@ -216,6 +228,9 @@
             "keyword": "When ",
             "line": 23,
             "name": "2 secs",
+            "match": {
+              "location": "tests/json.rs:15"
+            },
             "result": {
               "status": "passed",
               "duration": 1567000
@@ -235,6 +250,9 @@
             "keyword": "Then ",
             "line": 24,
             "name": "2 secs",
+            "match": {
+              "location": "tests/json.rs:16"
+            },
             "result": {
               "status": "failed",
               "duration": 1240000,
@@ -274,6 +292,9 @@
             "keyword": "Given ",
             "line": 3,
             "name": "1 sec",
+            "match": {
+              "location": "tests/json.rs:14"
+            },
             "result": {
               "status": "passed",
               "duration": 2000000
@@ -336,6 +357,9 @@
             "keyword": "Given ",
             "line": 14,
             "name": "1 sec",
+            "match": {
+              "location": "tests/json.rs:14"
+            },
             "result": {
               "status": "passed",
               "duration": 1957000
@@ -355,6 +379,9 @@
             "keyword": "When ",
             "line": 15,
             "name": "1 sec",
+            "match": {
+              "location": "tests/json.rs:15"
+            },
             "result": {
               "status": "passed",
               "duration": 1981000
@@ -398,6 +425,9 @@
             "keyword": "Given ",
             "line": 3,
             "name": "1 sec",
+            "match": {
+              "location": "tests/json.rs:14"
+            },
             "result": {
               "status": "passed",
               "duration": 1423000
@@ -468,6 +498,9 @@
             "keyword": "Given ",
             "line": 7,
             "name": "1 sec",
+            "match": {
+              "location": "tests/json.rs:14"
+            },
             "result": {
               "status": "passed",
               "duration": 250000
@@ -487,6 +520,9 @@
             "keyword": "When ",
             "line": 8,
             "name": "1 sec",
+            "match": {
+              "location": "tests/json.rs:15"
+            },
             "result": {
               "status": "passed",
               "duration": 246000
@@ -531,6 +567,9 @@
             "keyword": "Given ",
             "line": 3,
             "name": "1 sec",
+            "match": {
+              "location": "tests/json.rs:14"
+            },
             "result": {
               "status": "passed",
               "duration": 250000
@@ -587,6 +626,9 @@
             "keyword": "Given ",
             "line": 22,
             "name": "2 secs",
+            "match": {
+              "location": "tests/json.rs:14"
+            },
             "result": {
               "status": "passed",
               "duration": 1865000
@@ -606,6 +648,9 @@
             "keyword": "When ",
             "line": 23,
             "name": "2 secs",
+            "match": {
+              "location": "tests/json.rs:15"
+            },
             "result": {
               "status": "passed",
               "duration": 1176000
@@ -625,6 +670,9 @@
             "keyword": "Then ",
             "line": 24,
             "name": "2 secs",
+            "match": {
+              "location": "tests/json.rs:16"
+            },
             "result": {
               "status": "failed",
               "duration": 1099000,
@@ -664,6 +712,9 @@
             "keyword": "Given ",
             "line": 3,
             "name": "1 sec",
+            "match": {
+              "location": "tests/json.rs:14"
+            },
             "result": {
               "status": "passed",
               "duration": 2654000
@@ -726,6 +777,9 @@
             "keyword": "Given ",
             "line": 14,
             "name": "1 sec",
+            "match": {
+              "location": "tests/json.rs:14"
+            },
             "result": {
               "status": "passed",
               "duration": 922000
@@ -745,6 +799,9 @@
             "keyword": "When ",
             "line": 15,
             "name": "1 sec",
+            "match": {
+              "location": "tests/json.rs:15"
+            },
             "result": {
               "status": "passed",
               "duration": 2237000
@@ -788,6 +845,9 @@
             "keyword": "Given ",
             "line": 3,
             "name": "1 sec",
+            "match": {
+              "location": "tests/json.rs:14"
+            },
             "result": {
               "status": "passed",
               "duration": 1641000
@@ -863,6 +923,9 @@
             "keyword": "Given ",
             "line": 5,
             "name": "2 secs",
+            "match": {
+              "location": "tests/json.rs:14"
+            },
             "result": {
               "status": "passed",
               "duration": 1815000
@@ -882,6 +945,9 @@
             "keyword": "When ",
             "line": 6,
             "name": "2 secs",
+            "match": {
+              "location": "tests/json.rs:15"
+            },
             "result": {
               "status": "passed",
               "duration": 2124000
@@ -901,6 +967,9 @@
             "keyword": "Then ",
             "line": 7,
             "name": "2 secs",
+            "match": {
+              "location": "tests/json.rs:16"
+            },
             "result": {
               "status": "passed",
               "duration": 1584000
@@ -968,6 +1037,9 @@
             "keyword": "Given ",
             "line": 5,
             "name": "1 secs",
+            "match": {
+              "location": "tests/json.rs:14"
+            },
             "result": {
               "status": "passed",
               "duration": 1452000
@@ -987,6 +1059,9 @@
             "keyword": "When ",
             "line": 6,
             "name": "1 secs",
+            "match": {
+              "location": "tests/json.rs:15"
+            },
             "result": {
               "status": "passed",
               "duration": 2115000
@@ -1006,6 +1081,9 @@
             "keyword": "Then ",
             "line": 7,
             "name": "1 secs",
+            "match": {
+              "location": "tests/json.rs:16"
+            },
             "result": {
               "status": "passed",
               "duration": 1400000
@@ -1073,6 +1151,9 @@
             "keyword": "Given ",
             "line": 5,
             "name": "1 secs",
+            "match": {
+              "location": "tests/json.rs:14"
+            },
             "result": {
               "status": "passed",
               "duration": 2005000
@@ -1092,6 +1173,9 @@
             "keyword": "When ",
             "line": 6,
             "name": "1 secs",
+            "match": {
+              "location": "tests/json.rs:15"
+            },
             "result": {
               "status": "passed",
               "duration": 1569000
@@ -1111,6 +1195,9 @@
             "keyword": "Then ",
             "line": 7,
             "name": "1 secs",
+            "match": {
+              "location": "tests/json.rs:16"
+            },
             "result": {
               "status": "passed",
               "duration": 2080000
@@ -1182,6 +1269,9 @@
             "keyword": "Given ",
             "line": 5,
             "name": "5 secs",
+            "match": {
+              "location": "tests/json.rs:14"
+            },
             "result": {
               "status": "passed",
               "duration": 1211000
@@ -1201,6 +1291,9 @@
             "keyword": "When ",
             "line": 6,
             "name": "5 secs",
+            "match": {
+              "location": "tests/json.rs:15"
+            },
             "result": {
               "status": "passed",
               "duration": 1961000
@@ -1220,6 +1313,9 @@
             "keyword": "Then ",
             "line": 7,
             "name": "5 secs",
+            "match": {
+              "location": "tests/json.rs:16"
+            },
             "result": {
               "status": "passed",
               "duration": 1182000
@@ -1285,6 +1381,9 @@
             "keyword": "Given ",
             "line": 5,
             "name": "2 secs",
+            "match": {
+              "location": "tests/json.rs:14"
+            },
             "result": {
               "status": "passed",
               "duration": 1469000
@@ -1304,6 +1403,9 @@
             "keyword": "When ",
             "line": 6,
             "name": "2 secs",
+            "match": {
+              "location": "tests/json.rs:15"
+            },
             "result": {
               "status": "passed",
               "duration": 839000
@@ -1323,6 +1425,9 @@
             "keyword": "Then ",
             "line": 7,
             "name": "2 secs",
+            "match": {
+              "location": "tests/json.rs:16"
+            },
             "result": {
               "status": "passed",
               "duration": 2183000
@@ -1380,6 +1485,9 @@
             "keyword": "Given ",
             "line": 5,
             "name": "1 secs",
+            "match": {
+              "location": "tests/json.rs:14"
+            },
             "result": {
               "status": "passed",
               "duration": 1405000
@@ -1399,6 +1507,9 @@
             "keyword": "When ",
             "line": 6,
             "name": "1 secs",
+            "match": {
+              "location": "tests/json.rs:15"
+            },
             "result": {
               "status": "passed",
               "duration": 2630000
@@ -1418,6 +1529,9 @@
             "keyword": "Then ",
             "line": 7,
             "name": "1 secs",
+            "match": {
+              "location": "tests/json.rs:16"
+            },
             "result": {
               "status": "passed",
               "duration": 1057000
@@ -1475,6 +1589,9 @@
             "keyword": "Given ",
             "line": 5,
             "name": "1 secs",
+            "match": {
+              "location": "tests/json.rs:14"
+            },
             "result": {
               "status": "passed",
               "duration": 901000
@@ -1494,6 +1611,9 @@
             "keyword": "When ",
             "line": 6,
             "name": "1 secs",
+            "match": {
+              "location": "tests/json.rs:15"
+            },
             "result": {
               "status": "passed",
               "duration": 2116000
@@ -1513,6 +1633,9 @@
             "keyword": "Then ",
             "line": 7,
             "name": "1 secs",
+            "match": {
+              "location": "tests/json.rs:16"
+            },
             "result": {
               "status": "passed",
               "duration": 1055000
@@ -1570,6 +1693,9 @@
             "keyword": "Given ",
             "line": 5,
             "name": "5 secs",
+            "match": {
+              "location": "tests/json.rs:14"
+            },
             "result": {
               "status": "passed",
               "duration": 1443000
@@ -1589,6 +1715,9 @@
             "keyword": "When ",
             "line": 6,
             "name": "5 secs",
+            "match": {
+              "location": "tests/json.rs:15"
+            },
             "result": {
               "status": "passed",
               "duration": 2435000
@@ -1608,6 +1737,9 @@
             "keyword": "Then ",
             "line": 7,
             "name": "5 secs",
+            "match": {
+              "location": "tests/json.rs:16"
+            },
             "result": {
               "status": "passed",
               "duration": 1510000

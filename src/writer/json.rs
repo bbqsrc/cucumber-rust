@@ -24,7 +24,7 @@ use serde_with::{DisplayFromStr, serde_as};
 use crate::{
     Event, World, Writer, cli, event,
     feature::ExpandExamplesError,
-    parser,
+    parser, step,
     writer::{
         self, Ext as _,
         basic::{coerce_error, trim_path},
@@ -292,6 +292,12 @@ impl<Out: io::Write> Json<Out> {
                 .as_nanos()
         };
 
+        let r#match = match &event {
+            event::Step::Passed(_, loc) | event::Step::Failed(_, loc, ..) => {
+                loc.map(Match::from)
+            }
+            event::Step::Started | event::Step::Skipped => None,
+        };
         let result = match event {
             event::Step::Started => {
                 self.started = Some(meta.at);
@@ -334,6 +340,7 @@ impl<Out: io::Write> Json<Out> {
             line: step.position.line,
             name: step.value.clone(),
             hidden: false,
+            r#match,
             result,
             embeddings: mem::take(&mut self.logs)
                 .into_iter()
@@ -504,6 +511,23 @@ pub struct RunResult {
     pub error_message: Option<String>,
 }
 
+/// [`Serialize`]able location of a [`fn`] a [`Step`] has been matched with.
+#[derive(Clone, Debug, Serialize)]
+pub struct Match {
+    /// Location of the matched [`fn`] in a `path:line` form, as [JSON
+    /// schema][1] and other implementations have it (see [JavaScript]).
+    ///
+    /// [1]: https://github.com/cucumber/cucumber-json-schema
+    /// [JavaScript]: https://bit.ly/41HSTAf
+    pub location: String,
+}
+
+impl From<step::Location> for Match {
+    fn from(loc: step::Location) -> Self {
+        Self { location: format!("{}:{}", loc.path, loc.line) }
+    }
+}
+
 /// [`Serialize`]able [`gherkin::Step`].
 #[derive(Clone, Debug, Serialize)]
 pub struct Step {
@@ -521,6 +545,13 @@ pub struct Step {
     /// [1]: https://github.com/cucumber/cucumber-json-schema
     #[serde(skip_serializing_if = "std::ops::Not::not")]
     pub hidden: bool,
+
+    /// [`Match`] of the [`fn`] this [`Step`] has been matched with (if any).
+    ///
+    /// Absent for a [`Step`] that hasn't been matched with any [`fn`], or
+    /// hasn't been run.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub r#match: Option<Match>,
 
     /// [`RunResult`] of this [`Step`].
     pub result: RunResult,
@@ -726,6 +757,7 @@ impl Feature {
                     line: err.pos.line,
                     name: "scenario".into(),
                     hidden: false,
+                    r#match: None,
                     result: RunResult {
                         status: Status::Failed,
                         duration: 0,
@@ -769,6 +801,7 @@ impl Feature {
                     line: 0,
                     name: "scenario".into(),
                     hidden: false,
+                    r#match: None,
                     result: RunResult {
                         status: Status::Failed,
                         duration: 0,
