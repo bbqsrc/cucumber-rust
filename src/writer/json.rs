@@ -514,11 +514,8 @@ pub struct RunResult {
 /// [`Serialize`]able location of a [`fn`] a [`Step`] has been matched with.
 #[derive(Clone, Debug, Serialize)]
 pub struct Match {
-    /// Location of the matched [`fn`] in a `path:line` form, as [JSON
-    /// schema][1] and other implementations have it (see [JavaScript]).
-    ///
-    /// [1]: https://github.com/cucumber/cucumber-json-schema
-    /// [JavaScript]: https://bit.ly/41HSTAf
+    /// Location of the matched [`fn`] in a `path:line` form, as other
+    /// implementations (like `cucumber-js`) have it.
     pub location: String,
 }
 
@@ -546,10 +543,7 @@ pub struct Step {
     #[serde(skip_serializing_if = "std::ops::Not::not")]
     pub hidden: bool,
 
-    /// [`Match`] of the [`fn`] this [`Step`] has been matched with (if any).
-    ///
-    /// Absent for a [`Step`] that hasn't been matched with any [`fn`], or
-    /// hasn't been run.
+    /// [`Match`] of this [`Step`] (if any).
     #[serde(skip_serializing_if = "Option::is_none")]
     pub r#match: Option<Match>,
 
