@@ -57,7 +57,9 @@ use crate::writer::Coloring;
 ///     /// Additional time to wait in before hook.
 ///     #[arg(
 ///         long,
-///         value_parser = humantime::parse_duration,
+///         value_parser = |s: &str| {
+///             s.parse::<jiff::SignedDuration>().and_then(Duration::try_from)
+///         },
 ///     )]
 ///     pre_pause: Option<Duration>,
 /// }
