@@ -591,7 +591,7 @@ where
     ///     /// Additional time to wait in a before hook.
     ///     #[arg(
     ///         long,
-    ///         value_parser = humantime::parse_duration,
+    ///         value_parser = cucumber::duration::parse_duration,
     ///     )]
     ///     before_time: Option<Duration>,
     /// }
