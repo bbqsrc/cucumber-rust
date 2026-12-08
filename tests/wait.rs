@@ -11,7 +11,9 @@ struct CustomCli {
     #[arg(
         long,
         default_value = "10ms",
-        value_parser = humantime::parse_duration,
+        value_parser = |s: &str| {
+            s.parse::<jiff::SignedDuration>().and_then(Duration::try_from)
+        },
     )]
     pause: Duration,
 }

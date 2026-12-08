@@ -591,7 +591,10 @@ where
     ///     /// Additional time to wait in a before hook.
     ///     #[arg(
     ///         long,
-    ///         value_parser = humantime::parse_duration,
+    ///         value_parser = |s: &str| {
+    ///             s.parse::<jiff::SignedDuration>()
+    ///                 .and_then(Duration::try_from)
+    ///         },
     ///     )]
     ///     before_time: Option<Duration>,
     /// }

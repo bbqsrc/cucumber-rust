@@ -81,7 +81,7 @@ pub struct Cli {
     #[arg(
         long,
         value_name = "duration",
-        value_parser = humantime::parse_duration,
+        value_parser = parse_duration,
         verbatim_doc_comment,
         global = true,
     )]
@@ -90,6 +90,24 @@ pub struct Cli {
     /// Tag expression to filter retried scenarios.
     #[arg(long, value_name = "tagexpr", global = true)]
     pub retry_tag_filter: Option<TagOperation>,
+}
+
+/// Parses a [`Duration`] from the provided human-readable `input`, like
+/// `12min5s`, `1h 30m` or `500ms`.
+///
+/// Uses the ["friendly" format][1] of [`jiff`] (or ISO 8601, like `PT5S`),
+/// and additionally accepts a bare `0`. Negative durations are rejected.
+///
+/// # Errors
+///
+/// If the `input` is not a valid non-negative duration.
+///
+/// [1]: jiff::fmt::friendly
+fn parse_duration(input: &str) -> Result<Duration, jiff::Error> {
+    if input == "0" {
+        return Ok(Duration::ZERO);
+    }
+    input.parse::<jiff::SignedDuration>().and_then(Duration::try_from)
 }
 
 /// Type determining whether [`Scenario`]s should run concurrently or
@@ -160,7 +178,7 @@ impl RetryOptions {
                     let after = rest.strip_prefix(".after").and_then(|after| {
                         let after = after.strip_prefix('(')?;
                         let (dur, _) = after.split_once(')')?;
-                        humantime::parse_duration(dur).ok()
+                        parse_duration(dur).ok()
                     });
 
                     (num, after)
@@ -2518,9 +2536,8 @@ impl<W> ExecutionFailure<W> {
 #[cfg(test)]
 mod retry_options {
     use gherkin::GherkinEnv;
-    use humantime::parse_duration;
 
-    use super::{Cli, Duration, Retries, RetryOptions};
+    use super::{Cli, Duration, Retries, RetryOptions, parse_duration};
 
     mod scenario_tags {
         use super::*;
@@ -3500,6 +3517,70 @@ Feature: only scenarios
                     after: Some(Duration::from_secs(15)),
                 }),
             );
+        }
+    }
+}
+
+#[cfg(test)]
+mod parse_duration_spec {
+    use super::{Duration, parse_duration};
+
+    #[test]
+    fn parses_documented_formats() {
+        for (input, expected) in [
+            ("12min5s", Duration::from_secs(725)),
+            ("1ns", Duration::from_nanos(1)),
+            ("1nsec", Duration::from_nanos(1)),
+            ("1us", Duration::from_micros(1)),
+            ("1usec", Duration::from_micros(1)),
+            ("100ms", Duration::from_millis(100)),
+            ("500msec", Duration::from_millis(500)),
+            ("1s", Duration::from_secs(1)),
+            ("3sec", Duration::from_secs(3)),
+            ("1second", Duration::from_secs(1)),
+            ("2seconds", Duration::from_secs(2)),
+            ("1m", Duration::from_secs(60)),
+            ("2min", Duration::from_secs(120)),
+            ("1minute", Duration::from_secs(60)),
+            ("3minutes", Duration::from_secs(180)),
+        ] {
+            assert_eq!(parse_duration(input).ok(), Some(expected), "{input}");
+        }
+    }
+
+    #[test]
+    fn parses_combined_and_spaced_formats() {
+        for (input, expected) in [
+            ("1h", Duration::from_secs(3600)),
+            ("2hours", Duration::from_secs(7200)),
+            ("1h30m", Duration::from_secs(5400)),
+            ("1h 30m", Duration::from_secs(5400)),
+            ("2h 37min", Duration::from_secs(9420)),
+            ("10 s 5ms", Duration::from_millis(10_005)),
+            ("1.5s", Duration::from_millis(1500)),
+            ("PT5S", Duration::from_secs(5)),
+        ] {
+            assert_eq!(parse_duration(input).ok(), Some(expected), "{input}");
+        }
+    }
+
+    #[test]
+    fn parses_zero() {
+        assert_eq!(parse_duration("0").ok(), Some(Duration::ZERO));
+        assert_eq!(parse_duration("0s").ok(), Some(Duration::ZERO));
+    }
+
+    #[test]
+    fn rejects_invalid() {
+        for input in ["", " ", "abc", "5", "5 x", "5S", "1h,30m", "s5"] {
+            assert!(parse_duration(input).is_err(), "{input:?}");
+        }
+    }
+
+    #[test]
+    fn rejects_negative() {
+        for input in ["-5s", "-1ms", "5s ago", "-PT1S"] {
+            assert!(parse_duration(input).is_err(), "{input:?}");
         }
     }
 }

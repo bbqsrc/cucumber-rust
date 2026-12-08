@@ -6,6 +6,24 @@ All user visible changes to `cucumber` crate will be documented in this file. Th
 
 
 
+## main
+
+[Diff](https://github.com/cucumber-rs/cucumber/compare/v0.23.0...main) | [Milestone](https://github.com/cucumber-rs/cucumber/milestone/32)
+
+### BC Breaks
+
+- Removed support of calendar units (days, weeks, months and years) in durations of `--retry-after` CLI option and `@retry.after()` tag. ([#407])
+
+### Changed
+
+- Replaced unmaintained [`humantime`] crate with [`jiff`] crate for parsing durations ([RUSTSEC-2026-0542]). ([#407])
+
+[#407]: https://github.com/cucumber-rs/cucumber/issues/407
+[RUSTSEC-2026-0542]: https://rustsec.org/advisories/RUSTSEC-2026-0542.html
+
+
+
+
 ## [0.23.0] · 2026-04-23
 [0.23.0]: https://github.com/cucumber-rs/cucumber/tree/v0.23.0
 
@@ -863,6 +881,8 @@ All user visible changes to `cucumber` crate will be documented in this file. Th
 [`clap`]: https://docs.rs/clap
 [`gherkin`]: https://docs.rs/gherkin
 [`gherkin_rust`]: https://docs.rs/gherkin_rust
+[`humantime`]: https://docs.rs/humantime
+[`jiff`]: https://docs.rs/jiff
 [`tracing`]: https://docs.rs/tracing
 
 [Cargo feature]: https://doc.rust-lang.org/cargo/reference/features.html
