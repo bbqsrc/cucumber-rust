@@ -1,7 +1,8 @@
 // Copyright (c) 2016 The humantime Developers
+// Modifications copyright (c) 2026 Sylvan Ravinet
 //
 // Ported from `humantime` 2.4.0's `src/duration.rs`
-// (https://github.com/chronotope/humantime).
+// (https://github.com/chronotope/humantime), and modified.
 //
 // Licensed under the Apache License, Version 2.0 <LICENSE-APACHE or
 // http://www.apache.org/licenses/LICENSE-2.0> or the MIT license
