@@ -45,6 +45,7 @@ use regex::{CaptureLocations, Regex};
 use crate::tracing::{Collector as TracingCollector, SpanCloseWaiter};
 use crate::{
     Event, Runner, Step, World,
+    duration::parse_duration,
     event::{self, HookType, Info, Retries, Source},
     feature::Ext as _,
     future::{FutureExt as _, select_with_biased_first},
@@ -81,7 +82,7 @@ pub struct Cli {
     #[arg(
         long,
         value_name = "duration",
-        value_parser = humantime::parse_duration,
+        value_parser = parse_duration,
         verbatim_doc_comment,
         global = true,
     )]
@@ -160,7 +161,7 @@ impl RetryOptions {
                     let after = rest.strip_prefix(".after").and_then(|after| {
                         let after = after.strip_prefix('(')?;
                         let (dur, _) = after.split_once(')')?;
-                        humantime::parse_duration(dur).ok()
+                        parse_duration(dur).ok()
                     });
 
                     (num, after)
@@ -2518,9 +2519,8 @@ impl<W> ExecutionFailure<W> {
 #[cfg(test)]
 mod retry_options {
     use gherkin::GherkinEnv;
-    use humantime::parse_duration;
 
-    use super::{Cli, Duration, Retries, RetryOptions};
+    use super::{Cli, Duration, Retries, RetryOptions, parse_duration};
 
     mod scenario_tags {
         use super::*;

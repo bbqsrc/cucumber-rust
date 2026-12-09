@@ -164,6 +164,7 @@
 
 pub mod cli;
 mod cucumber;
+pub mod duration;
 pub mod event;
 pub mod feature;
 pub(crate) mod future;
