@@ -1,6 +1,7 @@
-// Copyright (c) 2018-2026  Brendan Molloy <brendan@bbqsrc.net>,
-//                          Ilya Solovyiov <ilya.solovyiov@gmail.com>,
-//                          Kai Ren <tyranron@gmail.com>
+// Copyright (c) 2016 The humantime Developers
+//
+// Ported from `humantime` 2.4.0's `src/duration.rs`
+// (https://github.com/chronotope/humantime).
 //
 // Licensed under the Apache License, Version 2.0 <LICENSE-APACHE or
 // http://www.apache.org/licenses/LICENSE-2.0> or the MIT license
