@@ -12,13 +12,14 @@ All user visible changes to `cucumber` crate will be documented in this file. Th
 
 ### Added
 
-- `duration::parse_duration()` function, accepting the same human-readable durations as `humantime::parse_duration()`, for use as a `value_parser` of custom CLI options. ([todo], [#407])
+- `duration::parse_duration()` function, accepting the same human-readable durations as `humantime::parse_duration()`, for use as a `value_parser` of custom CLI options. ([#414], [#407])
 
 ### Changed
 
-- Replaced unmaintained [`humantime`] crate ([RUSTSEC-2026-0542]) with `duration::parse_duration()`, so `--retry-after` and `@retry(n).after(...)` tags accept the same input as before. ([todo], [#407])
+- Replaced unmaintained [`humantime`] crate ([RUSTSEC-2026-0542]) with `duration::parse_duration()`, so `--retry-after` and `@retry(n).after(...)` tags accept the same input as before. ([#414], [#407])
 
 [#407]: https://github.com/cucumber-rs/cucumber/issues/407
+[#414]: https://github.com/cucumber-rs/cucumber/pull/414
 [`humantime`]: https://docs.rs/humantime
 [RUSTSEC-2026-0542]: https://rustsec.org/advisories/RUSTSEC-2026-0542
 
